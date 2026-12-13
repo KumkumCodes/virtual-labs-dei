@@ -1,0 +1,8 @@
+
+/home/Wolfie/vlabtemplate/exp-stored-program-machine-dei/experiment/service-worker.js
+  4:1  warning  'workbox' is not defined  no-undef
+  7:1  warning  'workbox' is not defined  no-undef
+  9:9  warning  'workbox' is not defined  no-undef
+
+✖ 3 problems (0 errors, 3 warnings)
+

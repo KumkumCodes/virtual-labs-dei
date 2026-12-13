@@ -1,0 +1,80 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What does the PC hold?",
+      "answers": {
+        "a": "Result of the last sum",
+        "b": "Address of the next instruction",
+        "c": "Current instruction"
+      },
+      "explanations": {
+        "a": "Incorrect. The accumulator holds results, not the PC.",
+        "b": "Correct. PC holds the address of the next instruction to be fetched.",
+        "c": "Incorrect. The IR holds the current instruction."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In a stored-program computer, instructions are kept in",
+      "answers": {
+        "a": "Memory, as numbers",
+        "b": "The keyboard",
+        "c": "The ALU"
+      },
+      "explanations": {
+        "a": "Correct. Instructions and data are both stored as numbers in memory.",
+        "b": "Incorrect. The keyboard is an input device, not storage.",
+        "c": "Incorrect. The ALU performs calculations but does not store instructions."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the first step of the instruction cycle?",
+      "answers": {
+        "a": "Execute",
+        "b": "Decode",
+        "c": "Fetch"
+      },
+      "explanations": {
+        "a": "Incorrect. Execute comes after fetch and decode.",
+        "b": "Incorrect. Decode comes after fetch.",
+        "c": "Correct. Fetch is the first step: copy M[PC] into IR."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The accumulator is",
+      "answers": {
+        "a": "A register for results",
+        "b": "A type of bus",
+        "c": "A disk"
+      },
+      "explanations": {
+        "a": "Correct. ACC is the one working register that holds results.",
+        "b": "Incorrect. A bus is a shared set of wires for moving information.",
+        "c": "Incorrect. A disk is secondary storage, not a CPU register."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A bus is",
+      "answers": {
+        "a": "A memory cell",
+        "b": "A shared set of wires for moving information",
+        "c": "A program"
+      },
+      "explanations": {
+        "a": "Incorrect. A memory cell stores a single value.",
+        "b": "Correct. A bus is a shared set of wires for moving information between components.",
+        "c": "Incorrect. A program is a sequence of instructions."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ]
+}

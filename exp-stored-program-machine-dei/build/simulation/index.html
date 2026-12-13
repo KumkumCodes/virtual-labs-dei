@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stored-Program Machine Virtual Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>Virtual Lab: Stored-Program Machine</header>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <main>
+      <section id="page"></section>
+
+      <section id="simulation">
+        <h2>Simulation</h2>
+
+        <details id="guide" class="guide card" open>
+          <summary><b>Start here &mdash; the 60-second guide</b>
+            <span class="summary-hint">&mdash; what you are looking at, how to read it, and the words used</span></summary>
+          <div class="guide-body">
+            <div class="guide-grid">
+              <section>
+                <h3>What this lab is</h3>
+                <p>A <b>stored-program computer</b> keeps its instructions and data in memory as numbers.
+                  This simulator runs small programs one <b>micro-step</b> at a time so you can watch the CPU work.</p>
+                <p>The tabs compare two classic designs, then show an ideal assembly line:</p>
+                <ul>
+                  <li><b>Von Neumann</b> &mdash; one memory and one bus, so instructions and data take turns.</li>
+                  <li><b>Harvard</b> &mdash; separate instruction and data memories, so fetch and data access can overlap.</li>
+                  <li><b>Pipeline</b> &mdash; five stages working on different instructions at once.</li>
+                  <li><b>Compare</b> &mdash; the trade-offs and the current program's cost on each machine.</li>
+                </ul>
+              </section>
+              <section>
+                <h3>How to use it (3 steps)</h3>
+                <ol>
+                  <li><b>Choose an example</b> (or type your own) and press <b>Load program</b>.</li>
+                  <li>Press <b>Step</b> to move one micro-step. Yellow boxes changed. Red means a <b>bus conflict</b>.</li>
+                  <li>Run to the end and compare the cycle totals. Try the <b>prediction</b> box first.</li>
+                </ol>
+                <p class="hint">Keyboard: <kbd>&rarr;</kbd> step, <kbd>&larr;</kbd> back, <kbd>Space</kbd> run / pause.</p>
+              </section>
+            </div>
+
+            <h3>Colour key</h3>
+            <div class="legend">
+              <span class="key"><i class="sw changed"></i>changed this cycle</span>
+              <span class="key"><i class="sw conflict"></i>bus conflict</span>
+              <span class="key"><i class="sw pc"></i>current PC</span>
+              <span class="key"><i class="sw IF"></i>IF fetch</span>
+              <span class="key"><i class="sw ID"></i>ID decode</span>
+              <span class="key"><i class="sw EX"></i>EX execute</span>
+              <span class="key"><i class="sw MEM"></i>MEM memory</span>
+              <span class="key"><i class="sw WB"></i>WB write back</span>
+            </div>
+
+            <details class="glossary-details">
+              <summary>Word list (PC, IR, ACC, MAR, MDR&hellip;)</summary>
+              <dl class="glossary">
+                <div><dt>Stored program</dt><dd>Instructions and data both live in memory as numbers.</dd></div>
+                <div><dt>Micro-step</dt><dd>One FETCH, DECODE or EXECUTE tick inside an instruction.</dd></div>
+                <div><dt>Cycle</dt><dd>One row of the trace. One or more micro-steps can share a cycle.</dd></div>
+                <div><dt>PC</dt><dd>Program counter: the address of the next instruction.</dd></div>
+                <div><dt>IR</dt><dd>Instruction register: the instruction currently being worked on.</dd></div>
+                <div><dt>MAR / MDR</dt><dd>Memory address / data registers: the address and value travelling to or from memory.</dd></div>
+                <div><dt>ACC</dt><dd>Accumulator: the single working register in this machine.</dd></div>
+                <div><dt>Bus</dt><dd>Shared wires that carry one value at a time.</dd></div>
+                <div><dt>Bus conflict</dt><dd>Von Neumann only: EXECUTE is using the bus, so the next FETCH must wait.</dd></div>
+                <div><dt>Hazard / stall</dt><dd>A pipeline delay. This lab's pipeline is ideal, so it has none.</dd></div>
+                <div><dt>Harvard</dt><dd>Separate instruction and data memories and buses.</dd></div>
+                <div><dt>Modified Harvard</dt><dd>Split L1 caches with one shared main memory behind them.</dd></div>
+              </dl>
+            </details>
+          </div>
+        </details>
+
+        <div class="tabs" id="tabs">
+          <button data-mode="vn" title="One memory and one shared bus">Von Neumann</button>
+          <button data-mode="harvard" title="Separate instruction and data memories">Harvard (side by side)</button>
+          <button data-mode="pipeline" title="Ideal five-stage assembly line">Pipeline</button>
+          <button data-mode="compare" title="Side-by-side trade-offs and live totals">Compare</button>
+        </div>
+
+        <div class="legend compact" aria-label="Colour key">
+          <span class="key"><i class="sw changed"></i>changed</span>
+          <span class="key"><i class="sw conflict"></i>bus conflict</span>
+          <span class="key"><i class="sw pc"></i>current PC</span>
+          <span class="key"><i class="sw IF"></i>IF</span>
+          <span class="key"><i class="sw ID"></i>ID</span>
+          <span class="key"><i class="sw EX"></i>EX</span>
+          <span class="key"><i class="sw MEM"></i>MEM</span>
+          <span class="key"><i class="sw WB"></i>WB</span>
+        </div>
+
+        <div id="context" class="card context"></div>
+
+        <div id="editor" class="card">
+          <label>Example <select id="example"></select></label>
+          <div id="programNote" class="program-note"></div>
+          <textarea id="source" rows="12" spellcheck="false"></textarea>
+          <p class="hint">Instructions: LOAD a, STORE a, ADD a, SUB a, LOADI n, ADDI n, SUBI n, JMP a, JNZ a, HLT.
+            Data line: @address value. Comments start with ;</p>
+          <details class="syntax">
+            <summary>Instruction cheat sheet &amp; memory layout</summary>
+            <div class="syntax-body">
+              <table>
+                <tr><th>Instruction</th><th>What it does</th></tr>
+                <tr><td>LOAD a</td><td>ACC &larr; memory box a</td></tr>
+                <tr><td>STORE a</td><td>memory box a &larr; ACC</td></tr>
+                <tr><td>ADD a / SUB a</td><td>ACC &larr; ACC &plusmn; memory box a</td></tr>
+                <tr><td>LOADI n</td><td>ACC &larr; the number n itself</td></tr>
+                <tr><td>ADDI n / SUBI n</td><td>ACC &larr; ACC &plusmn; the number n</td></tr>
+                <tr><td>JMP a</td><td>jump to the instruction in box a</td></tr>
+                <tr><td>JNZ a</td><td>jump to box a only if ACC is not zero</td></tr>
+                <tr><td>HLT</td><td>stop the machine</td></tr>
+              </table>
+              <p class="hint">Each instruction line becomes one memory box, starting at box 0.
+                A line like <code>@20 5</code> puts the number 5 in data box 20. Text after
+                <code>;</code> is a comment.</p>
+            </div>
+          </details>
+          <details id="expected" class="expected"></details>
+          <button id="loadBtn" title="Assemble the program and restart from cycle 0">Load program</button>
+          <span id="dirty" class="dirty"></span>
+          <span id="error" class="error"></span>
+        </div>
+
+        <div id="runner">
+          <div class="controls">
+            <button id="back" title="Undo one micro-step (left arrow)">Back</button>
+            <button id="step" title="Advance one micro-step (right arrow)">Step</button>
+            <button id="run" title="Animate the program (Space)">Run / Pause</button>
+            <button id="reset" title="Return to cycle 0">Reset</button>
+            <span id="status"></span>
+          </div>
+          <label class="predict" id="predictBox" title="Type your guess before running. The simulator checks it when the program finishes.">
+            My predicted total cycles: <input id="predict" type="number" min="1" placeholder="e.g. 12">
+            <span id="verdict"></span></label>
+          <div id="machines" class="machines"></div>
+        </div>
+
+        <div id="pipeline" hidden>
+          <div class="controls">
+            <label>N (instructions) <input id="n" type="number" min="1" max="1000" value="6"></label>
+            <button id="pBack" title="Previous cycle (left arrow)">Back</button>
+            <button id="pStep" title="Next cycle (right arrow)">Step one cycle</button>
+            <button id="pAll" title="Show the whole diagram">Show all</button>
+          </div>
+          <p id="speed" class="card"></p>
+          <p class="hint">Rows are instructions, columns are cycles. A coloured cell shows which stage that
+            instruction is in during that cycle. Early cycles have empty cells because later instructions
+            have not started yet.</p>
+          <div class="scroll"><table id="diagram"></table></div>
+        </div>
+
+        <div id="compare" hidden></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/sim-core.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+<script src="../assets/js/iframeResize.js"></script>
+        
+        </body>
+</html>

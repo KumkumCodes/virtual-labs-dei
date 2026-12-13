@@ -1,0 +1,11 @@
+{
+  _: [],
+  f: [
+    '/home/Wolfie/vlabtemplate/exp-stored-program-machine-dei/experiment-descriptor.json'
+  ],
+  files: [
+    '/home/Wolfie/vlabtemplate/exp-stored-program-machine-dei/experiment-descriptor.json'
+  ],
+  '$0': 'validate'
+}
+Validated true

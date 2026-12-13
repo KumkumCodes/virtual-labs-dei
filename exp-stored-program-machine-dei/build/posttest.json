@@ -1,0 +1,80 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Why does von Neumann have fetch/data conflicts?",
+      "answers": {
+        "a": "The ALU is slow",
+        "b": "One bus serves both",
+        "c": "PC is too small"
+      },
+      "explanations": {
+        "a": "Incorrect. The ALU speed is not the cause of bus conflicts.",
+        "b": "Correct. Von Neumann uses one bus for both instructions and data, so they must take turns.",
+        "c": "Incorrect. PC size is unrelated to bus conflicts."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Self-modifying code works in our von Neumann mode because",
+      "answers": {
+        "a": "Instructions and data share memory",
+        "b": "It has two buses",
+        "c": "ACC is large"
+      },
+      "explanations": {
+        "a": "Correct. In von Neumann, instructions and data share the same memory, so STORE can rewrite instructions.",
+        "b": "Incorrect. Harvard has two buses; von Neumann has one.",
+        "c": "Incorrect. ACC size is unrelated to self-modification."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Cycles for 8 instructions in an ideal 5-stage pipeline?",
+      "answers": {
+        "a": "40",
+        "b": "13",
+        "c": "12"
+      },
+      "explanations": {
+        "a": "Incorrect. 40 is the non-pipelined figure (5 × 8).",
+        "b": "Incorrect. This would be for fewer instructions.",
+        "c": "Correct. Pipelined cycles = 5 + (8 − 1) = 12."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "As N grows very large, ideal speedup approaches",
+      "answers": {
+        "a": "1",
+        "b": "5",
+        "c": "N"
+      },
+      "explanations": {
+        "a": "Incorrect. Speedup of 1 means no improvement.",
+        "b": "Correct. As N grows, speedup = 5N/(N+4) approaches 5 (the number of stages).",
+        "c": "Incorrect. Speedup does not grow linearly with N."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A modified Harvard processor usually has",
+      "answers": {
+        "a": "Split L1 caches and shared main memory",
+        "b": "No memory",
+        "c": "One L1 cache and two main memories"
+      },
+      "explanations": {
+        "a": "Correct. Modified Harvard uses split L1 caches (instruction and data) with a shared main memory beyond.",
+        "b": "Incorrect. All processors need memory.",
+        "c": "Incorrect. Modified Harvard has two L1 caches, not one."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    }
+  ]
+}
