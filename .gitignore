@@ -1,0 +1,27 @@
+# Node dependencies
+**/node_modules/
+
+# Credentials
+**/credentials.json
+**/.env
+**/.env.*
+
+# Logs
+*.log
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+
+.DS_Store
+**/.DS_Store
+ph3-lab-mgmt/credentials.json
+ph3-lab-mgmt/credentials.json
